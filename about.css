@@ -1,0 +1,50 @@
+.about-hero{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items:center;
+}
+.about-hero p{ color: var(--text-soft); font-size: 1.05rem; }
+.about-stat-card{
+  padding: 26px;
+  border-radius: 14px;
+}
+.about-stats{ display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+.about-stats .card{ padding: 22px; text-align:center; }
+.about-stats .card b{ display:block; font-family: var(--font-display); font-size:1.8rem; color: var(--accent-2); }
+.about-stats .card span{ font-size:.82rem; color: var(--text-soft); }
+
+@media (max-width: 860px){ .about-hero{ grid-template-columns:1fr; } }
+
+.values-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.value-card{ padding: 26px; border-radius: var(--radius); }
+.value-card .icon-badge{
+  width:42px;height:42px;border-radius:10px;
+  background: var(--bg-alt); color: var(--accent);
+  display:flex; align-items:center; justify-content:center; margin-bottom:14px;
+}
+@media (max-width: 860px){ .values-grid{ grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px){ .values-grid{ grid-template-columns: 1fr; } }
+
+.team-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap: 22px; }
+.team-card{ padding: 22px; border-radius: var(--radius); text-align:center; }
+.team-avatar{
+  width:64px;height:64px;border-radius:50%;
+  margin: 0 auto 14px;
+  background: linear-gradient(150deg, var(--accent), var(--accent-2));
+  display:flex; align-items:center; justify-content:center;
+  color:#0d0d0d; font-family: var(--font-mono); font-weight:700; font-size:1.2rem;
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.team-card:hover .team-avatar{ transform: scale(1.12) rotate(-8deg); }
+.team-card h4{ font-size:1rem; margin-bottom:2px; }
+.team-card span{ color: var(--text-soft); font-size:.82rem; }
+@media (max-width: 900px){ .team-grid{ grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px){ .team-grid{ grid-template-columns: 1fr; } }
+
+/* Auth panel tabs (shared markup used from about page too) */
+.auth-tabs{ display:flex; gap:6px; margin-bottom:22px; background: var(--surface-2); padding:4px; border-radius:999px; }
+.auth-tabs button{
+  flex:1; padding:9px 0; border-radius:999px; background:transparent; border:none; color: var(--text-soft); font-weight:600; font-size:.88rem;
+}
+.auth-tabs button.active{ background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }

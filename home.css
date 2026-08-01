@@ -1,0 +1,186 @@
+/* ---------------------------------- Hero ---------------------------------- */
+.hero{
+  padding-top: 72px;
+  padding-bottom: 40px;
+  display:grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 56px;
+  align-items:center;
+}
+.hero h1{
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  margin: 18px 0 20px;
+  letter-spacing: -.01em;
+}
+.hero h1 em{
+  font-style: normal;
+  color: var(--accent-2);
+  border-bottom: 3px solid var(--accent);
+}
+.hero p.lede{
+  font-size: 1.12rem;
+  color: var(--text-soft);
+  max-width: 46ch;
+  margin-bottom: 32px;
+}
+.hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom: 36px; }
+.hero-proof{ display:flex; gap:28px; flex-wrap:wrap; }
+.hero-proof div b{ display:block; font-family: var(--font-display); font-size:1.5rem; }
+.hero-proof div span{ color: var(--text-soft); font-size:.82rem; }
+
+/* Signature visual: a fanned stack of index/catalog cards */
+.card-stack{
+  position:relative;
+  height: 420px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.stack-card{
+  position:absolute;
+  width: 260px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px 4px 12px 12px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .3s ease;
+}
+.stack-card:hover{
+  z-index: 5 !important;
+  border-color: var(--accent-2);
+  box-shadow: 0 24px 48px -16px color-mix(in srgb, var(--accent-2) 40%, rgba(15,18,32,.4));
+}
+.stack-card::before{
+  content:"";
+  position:absolute; top:-8px; left:22px;
+  width:16px; height:16px; border-radius:50%;
+  background: var(--bg); border:1px solid var(--border);
+}
+.stack-card .eyebrow{ margin-bottom: 10px; }
+.stack-card h4{ font-size: 1.05rem; margin-bottom:8px; }
+.stack-card p{ font-size:.85rem; color: var(--text-soft); margin:0; }
+.stack-card.c1{ transform: rotate(-9deg) translate(-90px, -10px); z-index:1; }
+.stack-card.c2{ transform: rotate(4deg) translate(70px, 30px); z-index:2; }
+.stack-card.c3{ transform: rotate(-2deg) translate(-10px, -60px); z-index:3; }
+.card-stack:hover .c1{ transform: rotate(-13deg) translate(-100px, -18px); }
+.card-stack:hover .c2{ transform: rotate(7deg) translate(78px, 36px); }
+.card-stack:hover .c3{ transform: rotate(-2deg) translate(-10px, -68px); }
+
+@media (max-width: 960px){
+  .hero{ grid-template-columns: 1fr; }
+  .card-stack{ height: 320px; order:-1; }
+  .stack-card{ width: 220px; }
+}
+
+@media (max-width: 600px){
+  .hero{ padding-top: 40px; }
+  .hero h1{ font-size: 2.1rem; margin: 14px 0 16px; }
+  .hero p.lede{ font-size: 1rem; }
+  .hero-proof{ gap: 20px; }
+
+  /* Below 600px the fanned/rotated stack risks overlapping the heading
+     on very small or zoomed screens, so swap it for a plain, safe
+     vertical stack — no absolute positioning, no rotation, no overlap. */
+  .card-stack{
+    position: static;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 4px 0 6px;
+  }
+  .stack-card,
+  .card-stack:hover .stack-card{
+    position: relative !important;
+    width: 100%;
+    transform: none !important;
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+/* ---------------------------------- Feature strip ---------------------------------- */
+.feature-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.feature-card{
+  padding: 28px;
+  border-radius: var(--radius);
+}
+.feature-card .icon-badge{
+  width:44px; height:44px;
+  border-radius:10px;
+  background: var(--bg-alt);
+  color: var(--accent-2);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:16px;
+}
+.feature-card h3{ font-size:1.15rem; }
+.feature-card p{ color: var(--text-soft); font-size:.94rem; margin:0; }
+
+@media (max-width: 800px){
+  .feature-grid{ grid-template-columns: 1fr; }
+}
+
+/* ---------------------------------- Process (real sequence) ---------------------------------- */
+.process{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position:relative;
+}
+.process::before{
+  content:"";
+  position:absolute;
+  top: 21px; left: 6%; right:6%;
+  height:1px;
+  background: var(--border);
+  z-index:0;
+}
+.process-step{ position:relative; z-index:1; padding-right: 20px; }
+.process-step .step-num{
+  width:44px; height:44px;
+  border-radius:50%;
+  background: var(--surface);
+  border: 2px solid var(--accent-2);
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom: 18px;
+}
+.process-step h4{ font-size:1.05rem; }
+.process-step p{ color: var(--text-soft); font-size:.9rem; }
+
+@media (max-width: 860px){
+  .process{ grid-template-columns: 1fr; gap: 28px; }
+  .process::before{ display:none; }
+}
+
+/* ---------------------------------- Featured courses preview ---------------------------------- */
+.preview-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+@media (max-width: 900px){ .preview-grid{ grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px){ .preview-grid{ grid-template-columns: 1fr; } }
+
+/* ---------------------------------- CTA band ---------------------------------- */
+.cta-band{
+  background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent-2-strong) 100%);
+  border-radius: 20px;
+  padding: 56px 48px;
+  color: #fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 24px;
+  flex-wrap:wrap;
+}
+.cta-band h2{ color:#fff; margin-bottom:6px; }
+.cta-band p{ color: rgba(255,255,255,.85); margin:0; }
+.cta-band .btn-primary{ background:#fff; color: var(--accent-2-strong); }
+.cta-band .btn-primary:hover{ background: #f3f3f3; }
